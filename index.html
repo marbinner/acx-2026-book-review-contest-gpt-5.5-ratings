@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ACX 2026 Book Review Contest GPT-5.5 Ratings</title>
+    <meta
+      name="description"
+      content="A shareable leaderboard of GPT-5.5 subagent predictions for every ACX 2026 book review contest entry, with strengths, weaknesses, and vote predictions."
+    >
+    <meta property="og:title" content="ACX 2026 Book Review Contest GPT-5.5 Ratings">
+    <meta property="og:description" content="Predicted ACX reader rankings for all 162 contest reviews.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://marbinner.github.io/acx-2026-book-review-contest-gpt-5.5-ratings/assets/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="title-block">
+          <p class="eyebrow">ACX 2026 Book Review Contest</p>
+          <h1>GPT-5.5 reader-vote predictions</h1>
+          <p class="lede">
+            One independent subagent graded each review from 1 to 10, then the scores were aggregated into this public leaderboard.
+          </p>
+        </div>
+        <nav class="source-links" aria-label="Source links">
+          <a href="https://acxreviews.robennals.org/?year=2026">Contest archive</a>
+          <a href="https://github.com/marbinner/acx-2026-book-review-contest-gpt-5.5-ratings">GitHub</a>
+        </nav>
+      </div>
+      <img class="share-preview" src="assets/social-preview.png" alt="Preview graphic showing predicted front-runners and score distribution">
+    </header>
+
+    <main class="page-shell">
+      <section class="stats-strip" id="statsStrip" aria-label="Summary statistics"></section>
+
+      <section class="controls" aria-label="Leaderboard controls">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Title, tag, prediction, strength...">
+        </label>
+
+        <label>
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="rank">Predicted rank</option>
+            <option value="score">Score high to low</option>
+            <option value="title">Title A to Z</option>
+            <option value="words">Word count</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Tag</span>
+          <select id="tagSelect">
+            <option value="all">All tags</option>
+          </select>
+        </label>
+
+        <label class="range-control">
+          <span>Minimum score: <strong id="minScoreLabel">1.0</strong></span>
+          <input id="minScore" type="range" min="1" max="10" value="1" step="0.1">
+        </label>
+
+        <button id="resetButton" type="button">Reset</button>
+      </section>
+
+      <section class="band-tabs" aria-label="Score bands">
+        <button class="active" type="button" data-band="all">All</button>
+        <button type="button" data-band="finalist">Finalist tier</button>
+        <button type="button" data-band="strong">Strong</button>
+        <button type="button" data-band="middle">Middle</button>
+        <button type="button" data-band="low">Low</button>
+      </section>
+
+      <div class="content-grid">
+        <aside class="insights" aria-label="Leaderboard insights">
+          <section class="insight-panel">
+            <h2>Score Distribution</h2>
+            <div class="histogram" id="histogram"></div>
+          </section>
+          <section class="insight-panel">
+            <h2>Predicted Top 10</h2>
+            <ol class="top-list" id="topList"></ol>
+          </section>
+        </aside>
+
+        <section class="leaderboard" aria-label="Review leaderboard">
+          <div class="results-header">
+            <h2>All Reviews</h2>
+            <p id="resultCount"></p>
+          </div>
+          <div id="reviewList" class="review-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Generated from the ACX 2026 review archive and GPT-5.5 subagent grade files on June 4, 2026.
+        Scores are predictions of ACX reader voting, not official results.
+      </p>
+    </footer>
+
+    <noscript>This leaderboard needs JavaScript to render the generated review data.</noscript>
+    <script src="data/reviews.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
