@@ -18,20 +18,39 @@
   </head>
   <body>
     <header class="site-header">
-      <div class="header-inner">
-        <div class="title-block">
+      <div class="hero-shell">
+        <div class="hero-copy">
           <p class="eyebrow">ACX 2026 Book Review Contest</p>
-          <h1>GPT-5.5 reader-vote predictions</h1>
+          <h1>Predicting the ACX reader vote</h1>
           <p class="lede">
             One independent subagent graded each review from 1 to 10, then the scores were aggregated into this public leaderboard.
           </p>
+          <div class="hero-metrics" aria-label="Leaderboard summary">
+            <div>
+              <strong>162</strong>
+              <span>reviews graded</span>
+            </div>
+            <div>
+              <strong>40</strong>
+              <span>finalist-tier calls</span>
+            </div>
+            <div>
+              <strong>9.0</strong>
+              <span>top prediction</span>
+            </div>
+          </div>
+          <nav class="source-links" aria-label="Source links">
+            <a href="https://acxreviews.robennals.org/?year=2026">Contest archive</a>
+            <a href="https://github.com/marbinner/acx-2026-book-review-contest-gpt-5.5-ratings">GitHub</a>
+          </nav>
         </div>
-        <nav class="source-links" aria-label="Source links">
-          <a href="https://acxreviews.robennals.org/?year=2026">Contest archive</a>
-          <a href="https://github.com/marbinner/acx-2026-book-review-contest-gpt-5.5-ratings">GitHub</a>
-        </nav>
+        <figure class="hero-visual">
+          <img src="assets/hero-panel.png" alt="Predicted top reviews and score distribution">
+          <figcaption>
+            <strong>The Sovereign Child</strong> leads the model's predicted reader-vote rankings.
+          </figcaption>
+        </figure>
       </div>
-      <img class="share-preview" src="assets/social-preview.png" alt="Preview graphic showing predicted front-runners and score distribution">
     </header>
 
     <main class="page-shell">

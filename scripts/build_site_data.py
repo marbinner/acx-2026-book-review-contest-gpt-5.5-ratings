@@ -100,6 +100,74 @@ def draw_preview(payload: dict, out: Path) -> None:
     img.save(out, optimize=True)
 
 
+def draw_hero_panel(payload: dict, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    width, height = 980, 700
+    img = Image.new("RGB", (width, height), "#f6f7f2")
+    draw = ImageDraw.Draw(img)
+
+    draw.rectangle((0, 0, width, 96), fill="#24302f")
+    draw.rectangle((0, 96, width, height), fill="#f6f7f2")
+    for i, color in enumerate(["#0f766e", "#b45309", "#2563eb", "#be123c"]):
+        draw.rectangle((54 + i * 54, 78, 94 + i * 54, 96), fill=color)
+
+    draw.text((54, 30), "Prediction Board", font=font(30, True), fill="#ffffff")
+    draw.text((690, 31), "162 reviews", font=font(27, True), fill="#dfe7e4")
+
+    draw.rounded_rectangle((44, 126, 936, 522), radius=8, fill="#ffffff", outline="#d7ddd8", width=1)
+    draw.text((70, 154), "Predicted Top Reviews", font=font(25, True), fill="#202422")
+
+    title_font = font(22, True)
+
+    def fit_text(text: str, max_width: int) -> str:
+        if draw.textlength(text, font=title_font) <= max_width:
+            return text
+        ellipsis = "..."
+        trimmed = text
+        while trimmed and draw.textlength(trimmed + ellipsis, font=title_font) > max_width:
+            trimmed = trimmed[:-1]
+        return trimmed.rstrip() + ellipsis
+
+    y = 204
+    for review in payload["reviews"][:5]:
+        score = float(review["score"])
+        rank = int(review["rank"])
+        draw.rounded_rectangle((70, y, 600, y + 54), radius=8, fill="#f7f9f6", outline="#dde4df", width=1)
+        draw.text((88, y + 15), f"{rank}", font=font(20, True), fill="#24302f")
+        draw.text((134, y + 13), f"{score:.1f}", font=font(23, True), fill="#0f766e")
+        draw.text((206, y + 14), fit_text(review["title"], 294), font=title_font, fill="#202422")
+        draw.rounded_rectangle((478, y + 22, 574, y + 31), radius=4, fill="#dfe7e4")
+        draw.rounded_rectangle((478, y + 22, 478 + int(score / 10 * 96), y + 31), radius=4, fill="#0f766e")
+        y += 62
+
+    draw.text((660, 154), "Distribution", font=font(25, True), fill="#202422")
+    bins = [item for item in payload["histogram"] if item["count"] > 0]
+    max_count = max(item["count"] for item in bins)
+    x0, y0 = 658, 398
+    bar_w, gap = 24, 8
+    for i, item in enumerate(bins):
+        h = int(item["count"] / max_count * 190)
+        x = x0 + i * (bar_w + gap)
+        bucket = item["bucket"]
+        color = "#0f766e" if bucket >= 8 else "#2563eb" if bucket >= 7 else "#b45309" if bucket >= 5 else "#be123c"
+        draw.rounded_rectangle((x, y0 - h, x + bar_w, y0), radius=5, fill=color)
+        draw.text((x + 4, y0 + 12), str(bucket), font=font(14, True), fill="#303734")
+
+    stat_cards = [
+        ("Mean", f"{payload['stats']['averageScore']:.2f}"),
+        ("Median", f"{payload['stats']['medianScore']:.1f}"),
+        ("Finalist tier", str(payload["stats"]["finalistTierCount"])),
+    ]
+    x = 44
+    for label, value in stat_cards:
+        draw.rounded_rectangle((x, 548, x + 282, 660), radius=8, fill="#ffffff", outline="#d7ddd8", width=1)
+        draw.text((x + 22, 572), label, font=font(19), fill="#63706b")
+        draw.text((x + 22, 602), value, font=font(35, True), fill="#202422")
+        x += 310
+
+    img.save(out, optimize=True)
+
+
 def main() -> None:
     rankings_path = SOURCE / "acx_2026_rankings.csv"
     corpus_path = SOURCE / "data" / "acx_2026_corpus.jsonl"
@@ -171,6 +239,7 @@ def main() -> None:
     (data_dir / "reviews.js").write_text(data_js)
 
     draw_preview(payload, ROOT / "assets" / "social-preview.png")
+    draw_hero_panel(payload, ROOT / "assets" / "hero-panel.png")
 
     favicon = Image.new("RGB", (128, 128), "#24302f")
     fav_draw = ImageDraw.Draw(favicon)
